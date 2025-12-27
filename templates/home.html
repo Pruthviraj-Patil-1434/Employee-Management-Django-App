@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home page</title>
+  </head>
+  <body>
+    <div>
+      <div style="text-align: center">
+        {% include 'navbar.html' %}
+        <h1>Welcome to Our Web Site {{name}}</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque
+          officiis est temporibus nesciunt expedita, aperiam mollitia iste,
+          vitae nisi, libero ex quisquam assumenda! Quos expedita a quo, tempora
+          vel animi. Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+          Eligendi debitis soluta, facilis fugiat dolorum, aspernatur explicabo
+          magnam amet quasi officia culpa eum esse, ratione ducimus commodi
+          asperiores? Illo, vero praesentium!
+        </p>
+        <form action="home" method="post">
+          {% csrf_token %}
+          <input type="checkbox" name="check" value="True" />
+          <input type="submit" value="Send" />
+        </form>
+
+        <hr />
+
+        {% for student in students %} {% if isActive %}
+        <h2>Student Name : {{student.name}}</h2>
+        <h2>Student College : {{student.college}}</h2>
+        <h2>College City :{{student.age}}</h2>
+        {% endif %} {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
